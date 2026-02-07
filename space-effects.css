@@ -1,0 +1,425 @@
+/* ===== SPACE-THEMED EFFECTS & ANIMATIONS ===== */
+
+/* Floating Planets */
+.floating-planet {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.planet-1 {
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle at 30% 30%, #f97316, #dc2626);
+    top: 15%;
+    right: 10%;
+    animation: planetFloat 25s ease-in-out infinite;
+    box-shadow: 0 0 40px rgba(249, 115, 22, 0.4);
+}
+
+.planet-2 {
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle at 30% 30%, #8b5cf6, #6366f1);
+    bottom: 20%;
+    left: 5%;
+    animation: planetFloat 30s ease-in-out infinite 5s;
+    box-shadow: 0 0 35px rgba(139, 92, 246, 0.4);
+}
+
+.planet-3 {
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle at 30% 30%, #06b6d4, #0891b2);
+    top: 50%;
+    right: 5%;
+    animation: planetFloat 35s ease-in-out infinite 10s;
+    box-shadow: 0 0 50px rgba(6, 182, 212, 0.3);
+}
+
+/* Saturn-like planet with rings */
+.planet-saturn {
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle at 35% 35%, #fbbf24, #f59e0b);
+    top: 70%;
+    left: 15%;
+    animation: planetFloat 40s ease-in-out infinite 15s;
+    box-shadow: 0 0 45px rgba(251, 191, 36, 0.4);
+    position: absolute;
+    border-radius: 50%;
+}
+
+.planet-saturn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotateX(75deg);
+    width: 280px;
+    height: 280px;
+    border: 3px solid rgba(251, 191, 36, 0.3);
+    border-radius: 50%;
+}
+
+@keyframes planetFloat {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    25% {
+        transform: translate(20px, -30px) rotate(5deg);
+    }
+
+    50% {
+        transform: translate(-15px, -50px) rotate(-3deg);
+    }
+
+    75% {
+        transform: translate(25px, -20px) rotate(4deg);
+    }
+}
+
+/* Twinkling Stars (CSS-based for static elements) */
+.star-particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* Shooting Star Animation */
+@keyframes shootingStar {
+    0% {
+        transform: translateX(0) translateY(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(300px) translateY(300px);
+        opacity: 0;
+    }
+}
+
+.shooting-star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.5);
+    animation: shootingStar 2s ease-out infinite;
+}
+
+/* Glowing Text Effect */
+.glow-text {
+    text-shadow:
+        0 0 10px rgba(99, 102, 241, 0.8),
+        0 0 20px rgba(99, 102, 241, 0.6),
+        0 0 30px rgba(99, 102, 241, 0.4);
+    animation: textGlow 2s ease-in-out infinite;
+}
+
+@keyframes textGlow {
+
+    0%,
+    100% {
+        text-shadow:
+            0 0 10px rgba(99, 102, 241, 0.8),
+            0 0 20px rgba(99, 102, 241, 0.6),
+            0 0 30px rgba(99, 102, 241, 0.4);
+    }
+
+    50% {
+        text-shadow:
+            0 0 15px rgba(99, 102, 241, 1),
+            0 0 30px rgba(99, 102, 241, 0.8),
+            0 0 45px rgba(99, 102, 241, 0.6);
+    }
+}
+
+/* Holographic Effect */
+.holographic {
+    position: relative;
+    background: linear-gradient(45deg,
+            rgba(99, 102, 241, 0.1) 0%,
+            rgba(139, 92, 246, 0.1) 25%,
+            rgba(236, 72, 153, 0.1) 50%,
+            rgba(6, 182, 212, 0.1) 75%,
+            rgba(99, 102, 241, 0.1) 100%);
+    background-size: 200% 200%;
+    animation: holographicShimmer 3s ease-in-out infinite;
+}
+
+@keyframes holographicShimmer {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Aurora Effect */
+.aurora {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(139, 92, 246, 0.1) 25%,
+            rgba(6, 182, 212, 0.1) 50%,
+            rgba(236, 72, 153, 0.1) 75%,
+            transparent 100%);
+    background-size: 200% 100%;
+    animation: auroraFlow 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes auroraFlow {
+
+    0%,
+    100% {
+        background-position: 0% 0%;
+        opacity: 0.3;
+    }
+
+    50% {
+        background-position: 100% 0%;
+        opacity: 0.6;
+    }
+}
+
+/* Cosmic Dust Particles */
+.cosmic-dust {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.dust-particle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    background: rgba(147, 197, 253, 0.6);
+    border-radius: 50%;
+    animation: dustFloat 15s linear infinite;
+}
+
+@keyframes dustFloat {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100vh) translateX(50px);
+        opacity: 0;
+    }
+}
+
+/* Neon Glow Border */
+.neon-border {
+    position: relative;
+}
+
+.neon-border::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(45deg, #06b6d4, #8b5cf6, #ec4899, #06b6d4);
+    background-size: 300% 300%;
+    border-radius: inherit;
+    z-index: -1;
+    animation: neonRotate 4s linear infinite;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.neon-border:hover::before {
+    opacity: 1;
+}
+
+@keyframes neonRotate {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Pulse Animation */
+.pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(99, 102, 241, 0.8),
+            0 0 60px rgba(99, 102, 241, 0.4);
+    }
+}
+
+/* Starfield Overlay (Additional CSS-based stars) */
+.stars-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -2;
+}
+
+/* Nebula Background Overlay */
+.nebula-overlay {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.nebula-purple {
+    background: radial-gradient(circle, #8b5cf6, transparent);
+    top: 10%;
+    left: -10%;
+    animation: nebulaFloat 20s ease-in-out infinite;
+}
+
+.nebula-cyan {
+    background: radial-gradient(circle, #06b6d4, transparent);
+    bottom: 10%;
+    right: -10%;
+    animation: nebulaFloat 25s ease-in-out infinite 5s;
+}
+
+.nebula-pink {
+    background: radial-gradient(circle, #ec4899, transparent);
+    top: 50%;
+    left: 50%;
+    animation: nebulaFloat 30s ease-in-out infinite 10s;
+}
+
+@keyframes nebulaFloat {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+        transform: translate(50px, -30px) scale(1.1);
+    }
+
+    66% {
+        transform: translate(-30px, 40px) scale(0.9);
+    }
+}
+
+/* 3D Card Tilt Effect */
+.card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+}
+
+.card-3d:hover {
+    transform: perspective(1000px) rotateY(5deg) rotateX(5deg);
+}
+
+/* Scan Line Effect */
+@keyframes scanLine {
+    0% {
+        top: 0;
+    }
+
+    100% {
+        top: 100%;
+    }
+}
+
+.scan-effect::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.8), transparent);
+    animation: scanLine 3s linear infinite;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .floating-planet {
+        opacity: 0.3;
+        transform: scale(0.7);
+    }
+
+    .nebula-overlay {
+        width: 400px;
+        height: 400px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .floating-planet,
+    .dust-particle,
+    .shooting-star,
+    .aurora,
+    .holographic {
+        animation: none !important;
+    }
+}
